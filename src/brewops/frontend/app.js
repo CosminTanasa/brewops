@@ -55,6 +55,9 @@ function renderMachineCards(healths) {
   for (const m of healths) {
     const card = document.createElement("div");
     card.className = "card";
+    const specialty = m.specialty_drink
+      ? `Specialty: ${m.specialty_drink.label}`
+      : "No specialty";
     const maintenance = m.last_maintenance
       ? `${m.last_maintenance.type} on ${m.last_maintenance.timestamp.slice(0, 10)}`
       : "none on record";
@@ -65,6 +68,7 @@ function renderMachineCards(healths) {
       : "";
     card.innerHTML = `
       <h3>${m.name}</h3>
+      <p class="specialty">${specialty}</p>
       <p class="badge">${m.has_telemetry ? "telemetry" : "manual log"}</p>
       <p>${m.brew_count} brews · last ${m.last_brew ? m.last_brew.slice(0, 16) : "never"}</p>
       <p>Last maintenance: ${maintenance}</p>
